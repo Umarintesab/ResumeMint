@@ -1,0 +1,1 @@
+export const uid=()=>Math.random().toString(36).slice(2,10); export const clone=value=>JSON.parse(JSON.stringify(value)); export const isNonEmpty=value=>Array.isArray(value)?value.length>0:typeof value==="string"?value.trim().length>0:Boolean(value); export const formatDateRange=(start,end,current)=>`${start||""} — ${current?"Present":end||""}`;

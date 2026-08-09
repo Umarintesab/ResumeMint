@@ -1,0 +1,2 @@
+import React from "react";
+export default function PersonalEditor({data, update}) { const p=data?.personal||{}; const set=(key,value)=>update(d=>({...d,personal:{...d.personal,[key]:value}})); return <div className="editor-grid">{[["fullName","Full name"],["title","Professional title"],["email","Email"],["phone","Phone"],["location","Location"],["website","Website"],["linkedin","LinkedIn"],["github","GitHub"]].map(([k,l])=><label key={k}><span>{l}</span><input value={p[k]||""} onChange={e=>set(k,e.target.value)} /></label>)}</div>; }

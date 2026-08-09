@@ -1,0 +1,1 @@
+import {useEffect,useRef,useState} from "react"; export default function useAutoSave(value,delay=500){const [status,setStatus]=useState("saved");const first=useRef(true);useEffect(()=>{if(first.current){first.current=false;return;}setStatus("saving");const t=setTimeout(()=>setStatus("saved"),delay);return()=>clearTimeout(t)},[value,delay]);return status;}

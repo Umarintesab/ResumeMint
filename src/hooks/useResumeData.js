@@ -1,0 +1,1 @@
+import {useCallback,useState} from "react"; export default function useResumeData(initial){const [data,setData]=useState(initial);const updateData=useCallback(fn=>setData(prev=>typeof fn==="function"?fn(prev):fn),[]);return {data,setData,updateData};}

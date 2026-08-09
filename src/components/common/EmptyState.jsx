@@ -1,0 +1,1 @@
+import React from "react"; export default function EmptyState({title="Nothing here yet",body="Add content to get started.",action,onAction}){return <div className="empty-state"><h3>{title}</h3><p>{body}</p>{action&&<button onClick={onAction}>{action}</button>}</div>}

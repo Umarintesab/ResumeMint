@@ -1,0 +1,2 @@
+import React from "react";
+export default function NavSidebar({sections=[],activeSection,onSelect,completion=0}) { return <aside className="resume-sidebar"><strong>Resume completeness</strong><div className="progress"><span style={{width:`${completion}%`}}/></div>{sections.map(s=><button key={s.key} className={activeSection===s.key?"active":""} onClick={()=>onSelect?.(s.key)}>{s.label}</button>)}</aside>; }

@@ -1,0 +1,104 @@
+:root {
+  --primary: #176B5B;
+  --primary-dark: #0F4F43;
+  --mint: #2A9D7F;
+  --ink: #17201D;
+  --secondary: #52605B;
+  --muted: #7A8580;
+  --bg: #F5F7F6;
+  --panel: #FFFFFF;
+  --soft: #EEF3F1;
+  --border: #DCE5E1;
+  --success: #2F855A;
+  --warning: #B7791F;
+  --danger: #C24141;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(23,32,29,0.06), 0 4px 12px rgba(23,32,29,0.04);
+  --shadow-lg: 0 4px 20px rgba(23,32,29,0.08);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --focus: 0 0 0 3px rgba(42,157,127,0.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font); color: var(--ink); background: var(--bg);
+  line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+button, input, textarea, select { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: var(--primary); }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5d0cb; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a8b5af; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+
+
+/* ── Print: only resume, no blank pages ── */
+@media print {
+  /* Collapse layout so hidden UI does not consume pages */
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #resumemint-print-area,
+  #resumemint-print-area * {
+    visibility: visible !important;
+  }
+
+  #resumemint-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    overflow: visible !important;
+    z-index: 99999 !important;
+  }
+
+  /* Paper class must not force a full empty A4 */
+  .resume-paper {
+    width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Avoid page breaks that create empty trailing pages */
+  #resumemint-print-area,
+  #resumemint-print-area > * {
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+}
